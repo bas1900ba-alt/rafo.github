@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استلام المناوبة شرطة الأمن</title>
+    <link rel="stylesheet" href="mainstyles.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            background-color: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 200px;
+        }
+        
+        .personnel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .personnel-item {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .personnel-item h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        
+        .personnel-item input {
+            width: 80px;
+            margin: 0 auto;
+        }
+        
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .equipment-item {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .detail-item {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .leaves-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .leaves-table th, .leaves-table td {
+            border: 1px solid #bdc3c7;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .leaves-table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .leaves-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .leaves-table tr:hover {
+            background-color: #e8f4f8;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        /* تحسين تصميم جدول تفاصيل الإفراد */
+        .personnel-details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .personnel-details-table th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .personnel-details-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .personnel-details-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .personnel-details-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .personnel-details-table input[type="text"],
+        .personnel-details-table input[type="time"] {
+            width: 90%;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Bar -->
+    <div class="top-bar">
+        <a href="main.html" class="top-link">الصفحة الرئيسية</a>
+        <a href="info.html" class="top-link">المعلومات</a>
+        <a href="loginPage.html" class="top-link">تسجيل الخروج</a>
+    </div>    
+
+    <div class="container">
+        <h1 class="section-title">استلام المناوبة شرطة الأمن</h1>
+        
+        <!-- وقت الاستلام -->
+        <div class="section">
+            <h2 class="section-title">وقت الاستلام المناوبة</h2>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="shiftStart">من:</label>
+                        <input type="time" id="shiftStart">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="shiftEnd">إلى:</label>
+                        <input type="time" id="shiftEnd">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- القوة البشرية -->
+        <div class="section">
+            <h2 class="section-title">القوة البشرية</h2>
+            <div class="personnel-grid">
+                <div class="personnel-item">
+                    <h4>وكيل 1</h4>
+                    <input type="number" min="0" value="0" placeholder="عدد الوكلاء 1">
+                </div>
+                <div class="personnel-item">
+                    <h4>وكيل 2</h4>
+                    <input type="number" min="0" value="0" placeholder="عدد الوكلاء 2">
+                </div>
+                <div class="personnel-item">
+                    <h4>رقيب 1</h4>
+                    <input type="number" min="0" value="0" placeholder="عدد الرقباء 1">
+                </div>
+                <div class="personnel-item">
+                    <h4>رقيب</h4>
+                    <input type="number" min="0" value="0" placeholder="عدد الرقباء">
+                </div>
+                <div class="personnel-item">
+                    <h4>عريف</h4>
+                    <input type="number" min="0" value="0" placeholder="عدد العريف">
+                </div>
+                <div class="personnel-item">
+                    <h4>نايب عريف</h4>
+                    <input type="number" min="0" value="0" placeholder="عدد نواب العريف">
+                </div>
+                <div class="personnel-item">
+                    <h4>جندي</h4>
+                    <input type="number" min="0" value="0" placeholder="عدد الجنود">
+                </div>
+            </div>
+        </div>
+        
+        <!-- العهد المناوبة -->
+        <div class="section">
+            <h2 class="section-title">العهد المناوبة</h2>
+            <div class="form-group">
+                <textarea id="shiftHandover" placeholder="تفاصيل العهد المناوبة..."></textarea>
+            </div>
+        </div>
+        
+        <!-- الأسلحة و الذخيرة -->
+        <div class="section">
+            <h2 class="section-title">الاسلحة و الذخيرة</h2>
+            <div class="equipment-grid">
+                <div class="equipment-item">
+                    <label>
+                        <input type="checkbox" id="handcuffs"> قيود اليدين
+                    </label>
+                    <div class="form-group">
+                        <label for="handcuffsCount">العدد:</label>
+                        <input type="number" id="handcuffsCount" min="0" value="0">
+                    </div>
+                </div>
+                <div class="equipment-item">
+                    <label>
+                        <input type="checkbox" id="bulletproofVest"> بدلة واقي رصاص
+                    </label>
+                    <div class="form-group">
+                        <label for="bulletproofVestCount">العدد:</label>
+                        <input type="number" id="bulletproofVestCount" min="0" value="0">
+                    </div>
+                </div>
+                <div class="equipment-item">
+                    <label>
+                        <input type="checkbox" id="signStick"> عصا التأشير
+                    </label>
+                    <div class="form-group">
+                        <label for="signStickCount">العدد:</label>
+                        <input type="number" id="signStickCount" min="0" value="0">
+                    </div>
+                </div>
+                <div class="equipment-item">
+                    <label>
+                        <input type="checkbox" id="rifle556"> ستاير ٥.٥٦ملم
+                    </label>
+                    <div class="form-group">
+                        <label for="rifle556Count">العدد:</label>
+                        <input type="number" id="rifle556Count" min="0" value="0">
+                    </div>
+                </div>
+                <div class="equipment-item">
+                    <label>
+                        <input type="checkbox" id="pistol9mm"> مسدس ٩ملم
+                    </label>
+                    <div class="form-group">
+                        <label for="pistol9mmCount">العدد:</label>
+                        <input type="number" id="pistol9mmCount" min="0" value="0">
+                    </div>
+                </div>
+                <div class="equipment-item">
+                    <label>
+                        <input type="checkbox" id="machineGun762"> رشاش ٧.٦٢ ملم
+                    </label>
+                    <div class="form-group">
+                        <label for="machineGun762Count">العدد:</label>
+                        <input type="number" id="machineGun762Count" min="0" value="0">
+                    </div>
+                </div>
+                <div class="equipment-item">
+                    <label>
+                        <input type="checkbox" id="m16"> ام ١٦
+                    </label>
+                    <div class="form-group">
+                        <label for="m16Count">العدد:</label>
+                        <input type="number" id="m16Count" min="0" value="0">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- تفاصيل الإفراد -->
+        <div class="section">
+            <h2 class="section-title">تفاصيل الإفراد</h2>
+            <div class="form-group">
+                <table class="personnel-details-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الإفراد</th>
+                            <th>الرتبة</th>
+                            <th>الاسم</th>
+                            <th>وقت المناوبة من</th>
+                            <th>وقت المناوبة إلى</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><input type="text" placeholder="الرتبة"></td>
+                            <td><input type="text" placeholder="الاسم"></td>
+                            <td><input type="time" placeholder="من"></td>
+                            <td><input type="time" placeholder="إلى"></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><input type="text" placeholder="الرتبة"></td>
+                            <td><input type="text" placeholder="الاسم"></td>
+                            <td><input type="time" placeholder="من"></td>
+                            <td><input type="time" placeholder="إلى"></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><input type="text" placeholder="الرتبة"></td>
+                            <td><input type="text" placeholder="الاسم"></td>
+                            <td><input type="time" placeholder="من"></td>
+                            <td><input type="time" placeholder="إلى"></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><input type="text" placeholder="الرتبة"></td>
+                            <td><input type="text" placeholder="الاسم"></td>
+                            <td><input type="time" placeholder="من"></td>
+                            <td><input type="time" placeholder="إلى"></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><input type="text" placeholder="الرتبة"></td>
+                            <td><input type="text" placeholder="الاسم"></td>
+                            <td><input type="time" placeholder="من"></td>
+                            <td><input type="time" placeholder="إلى"></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><input type="text" placeholder="الرتبة"></td>
+                            <td><input type="text" placeholder="الاسم"></td>
+                            <td><input type="time" placeholder="من"></td>
+                            <td><input type="time" placeholder="إلى"></td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td><input type="text" placeholder="الرتبة"></td>
+                            <td><input type="text" placeholder="الاسم"></td>
+                            <td><input type="time" placeholder="من"></td>
+                            <td><input type="time" placeholder="إلى"></td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td><input type="text" placeholder="الرتبة"></td>
+                            <td><input type="text" placeholder="الاسم"></td>
+                            <td><input type="time" placeholder="من"></td>
+                            <td><input type="time" placeholder="إلى"></td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td><input type="text" placeholder="الرتبة"></td>
+                            <td><input type="text" placeholder="الاسم"></td>
+                            <td><input type="time" placeholder="من"></td>
+                            <td><input type="time" placeholder="إلى"></td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td><input type="text" placeholder="الرتبة"></td>
+                            <td><input type="text" placeholder="الاسم"></td>
+                            <td><input type="time" placeholder="من"></td>
+                            <td><input type="time" placeholder="إلى"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- الإجازات والدورات -->
+        <div class="section">
+            <h2 class="section-title">الإجازات والدورات</h2>
+            <div class="form-group">
+                <label for="leaveName">الاسم و الرتبة:</label>
+                <input type="text" id="leaveName" placeholder="أدخل الاسم والرتبة">
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="leaveDuration">مدة الإجازة:</label>
+                        <input type="text" id="leaveDuration" placeholder="مدة الإجازة">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="leaveType">نوع الإجازة:</label>
+                        <select id="leaveType">
+                            <option value="">اختر نوع الإجازة</option>
+                            <option value="annual">إجازة سنوية</option>
+                            <option value="sick">إجازة مرضية</option>
+                            <option value="emergency">إجازة طارئة</option>
+                            <option value="training">دورة تدريبية</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-success">إضافة</button>
+            
+            <table class="leaves-table">
+                <thead>
+                    <tr>
+                        <th>الاسم و الرتبة</th>
+                        <th>مدة الإجازة</th>
+                        <th>نوع الإجازة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- سيتم إضافة البيانات هنا ديناميكيًا -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- الملاحظات -->
+        <div class="section">
+            <h2 class="section-title">الملاحظات</h2>
+            <div class="form-group">
+                <textarea id="notes" placeholder="أدخل الملاحظات..."></textarea>
+            </div>
+            <button class="btn btn-warning">حفظ الملاحظة</button>
+        </div>
+        
+        <!-- أزرار الحفظ والإرسال -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn" id="saveDataBtn">حفظ البيانات</button>
+            <button class="btn btn-success" id="saveToFileBtn">حفظ في ملف</button>
+            <button class="btn btn-success">إرسال التقرير</button>
+        </div>
+    </div>
+    
+    <script>
+        // دالة للحصول على التاريخ الحالي بتنسيق YYYY-MM-DD
+        function getCurrentDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+        
+        // دالة لحفظ البيانات في localStorage
+        function saveData() {
+            // جمع البيانات من النموذج
+            const data = {
+                // وقت الاستلام المناوبة
+                shiftStart: document.getElementById('shiftStart').value,
+                shiftEnd: document.getElementById('shiftEnd').value,
+                
+                // القوة البشرية
+                personnel: {
+                    agent1: document.querySelector('.personnel-grid .personnel-item:nth-child(1) input').value,
+                    agent2: document.querySelector('.personnel-grid .personnel-item:nth-child(2) input').value,
+                    sergeant1: document.querySelector('.personnel-grid .personnel-item:nth-child(3) input').value,
+                    sergeant: document.querySelector('.personnel-grid .personnel-item:nth-child(4) input').value,
+                    corporal: document.querySelector('.personnel-grid .personnel-item:nth-child(5) input').value,
+                    deputyCorporal: document.querySelector('.personnel-grid .personnel-item:nth-child(6) input').value,
+                    soldier: document.querySelector('.personnel-grid .personnel-item:nth-child(7) input').value
+                },
+                
+                // العهد المناوبة
+                shiftHandover: document.getElementById('shiftHandover').value,
+                
+                // الأسلحة و الذخيرة
+                equipment: {
+                    handcuffs: document.getElementById('handcuffs').checked,
+                    handcuffsCount: document.getElementById('handcuffsCount').value,
+                    bulletproofVest: document.getElementById('bulletproofVest').checked,
+                    bulletproofVestCount: document.getElementById('bulletproofVestCount').value,
+                    signStick: document.getElementById('signStick').checked,
+                    signStickCount: document.getElementById('signStickCount').value,
+                    rifle556: document.getElementById('rifle556').checked,
+                    rifle556Count: document.getElementById('rifle556Count').value,
+                    pistol9mm: document.getElementById('pistol9mm').checked,
+                    pistol9mmCount: document.getElementById('pistol9mmCount').value,
+                    machineGun762: document.getElementById('machineGun762').checked,
+                    machineGun762Count: document.getElementById('machineGun762Count').value,
+                    m16: document.getElementById('m16').checked,
+                    m16Count: document.getElementById('m16Count').value
+                },
+                
+                // تفاصيل الإفراد
+                personnelDetails: [],
+                
+                // الملاحظات
+                notes: document.getElementById('notes').value,
+                
+                // التاريخ
+                date: getCurrentDate()
+            };
+            
+            // جمع تفاصيل الإفراد
+            const personnelRows = document.querySelectorAll('.personnel-details-table tbody tr');
+            personnelRows.forEach((row, index) => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length >= 5) {
+                    data.personnelDetails.push({
+                        number: cells[0].textContent,
+                        rank: cells[1].querySelector('input') ? cells[1].querySelector('input').value : '',
+                        name: cells[2].querySelector('input') ? cells[2].querySelector('input').value : '',
+                        shiftFrom: cells[3].querySelector('input') ? cells[3].querySelector('input').value : '',
+                        shiftTo: cells[4].querySelector('input') ? cells[4].querySelector('input').value : ''
+                    });
+                }
+            });
+            
+            // حفظ البيانات في localStorage
+            localStorage.setItem('shiftData', JSON.stringify(data));
+            alert('تم حفظ البيانات بنجاح!');
+        }
+        
+        // دالة لحفظ البيانات في ملف منفصل كل يوم
+        function saveToFile() {
+            saveData();
+            
+            // الحصول على البيانات من localStorage
+            const data = JSON.parse(localStorage.getItem('shiftData'));
+            
+            if (data) {
+                // إنشاء اسم الملف بناءً على التاريخ
+                const fileName = `shift_data_${data.date}.json`;
+                
+                // تحويل البيانات إلى نص JSON
+                const dataStr = JSON.stringify(data, null, 2);
+                
+                // إنشاء Blob من البيانات
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                
+                // إنشاء رابط لتحميل الملف
+                const url = URL.createObjectURL(blob);
+                
+                // إنشاء عنصر رابط مخفي لتحميل الملف
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                
+                // إضافة العنصر إلى الصفحة وتحفيز النقر عليه
+                document.body.appendChild(a);
+                a.click();
+                
+                // إزالة العنصر من الصفحة وإلغاء الرابط
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                alert(`تم حفظ البيانات في ملف ${fileName}`);
+            }
+        }
+        
+        // إضافة مستمعي الأحداث للأزرار
+        document.addEventListener('DOMContentLoaded', function() {
+            // تعطيل حفظ البيانات - إدارة البيانات ملغاة
+            document.getElementById('saveDataBtn').addEventListener('click', function() {
+                alert('إدارة البيانات ملغاة - لا يمكن حفظ البيانات');
+            });
+            document.getElementById('saveToFileBtn').addEventListener('click', function() {
+                alert('إدارة البيانات ملغاة - لا يمكن حفظ البيانات في ملف');
+            });
+        });
+    </script>
+    <!-- <script src="dataManager.js"></script> -->
+    </script>
+</body>
+</html>

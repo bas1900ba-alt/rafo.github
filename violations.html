@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استمارة المخالفات القاعدة الجوية</title>
+    <link rel="stylesheet" href="mainstyles.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            background-color: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 200px;
+        }
+        
+        .violations-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .violations-table th, .violations-table td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .violations-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .violations-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            width: 300px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .violation-absent {
+            background-color: #ffebee;
+            border-right: 5px solid #f44336;
+        }
+        
+        .violation-present {
+            background-color: #e8f5e9;
+            border-right: 5px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Bar -->
+    <div class="top-bar">
+        <a href="main.html" class="top-link">الصفحة الرئيسية</a>
+        <a href="info.html" class="top-link">المعلومات</a>
+        <a href="loginPage.html" class="top-link">تسجيل الخروج</a>
+    </div>    
+
+    <div class="container">
+        <h1 class="section-title">استمارة المخالفات القاعدة الجوية</h1>
+        
+        <!-- إضافة مخالفة جديدة -->
+        <div class="section">
+            <h2 class="section-title">إضافة مخالفة جديدة</h2>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="violationDate">تاريخ المخالفة:</label>
+                        <input type="date" id="violationDate">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="violationTime">ساعة المخالفة:</label>
+                        <input type="time" id="violationTime">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="violationLocation">مكان المخالفة:</label>
+                <input type="text" id="violationLocation" placeholder="أدخل مكان المخالفة">
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="carType">نوع السيارة:</label>
+                        <select id="carType">
+                            <option value="">اختر نوع السيارة</option>
+                            <option value="military">عسكري</option>
+                            <option value="civilian">مدني</option>
+                            <option value="official">رسمي</option>
+                            <option value="contractor">مقاول</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="carNumber">رقم السيارة:</label>
+                        <input type="text" id="carNumber" placeholder="أدخل رقم السيارة">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="violationType">نوع المخالفة:</label>
+                <select id="violationType">
+                    <option value="">اختر نوع المخالفة</option>
+                    <option value="speeding">تجاوز السرعة</option>
+                    <option value="parking">انتهاك موقف</option>
+                    <option value="access">دخول غير مصرح</option>
+                    <option value="documents">نقص في الوثائق</option>
+                    <option value="other">أخرى</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>نوع المخالفة:</label>
+                <div>
+                    <label>
+                        <input type="radio" name="violationStatus" value="absent" checked> غيابية
+                    </label>
+                    <label style="margin-right: 20px;">
+                        <input type="radio" name="violationStatus" value="present"> حضورية
+                    </label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="violationDescription">وصف المخالفة:</label>
+                <textarea id="violationDescription" placeholder="أدخل وصف المخالفة"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="officerName">اسم الضابط:</label>
+                <input type="text" id="officerName" placeholder="أدخل اسم الضابط">
+            </div>
+            <button class="btn btn-success" onclick="addViolation()">إضافة المخالفة</button>
+        </div>
+        
+        <!-- البحث في المخالفات -->
+        <div class="section">
+            <h2 class="section-title">البحث في المخالفات</h2>
+            <div class="search-box">
+                <label>البحث:</label>
+                <input type="text" id="searchInput" placeholder="ابحث برقم السيارة أو النوع..." onkeyup="searchViolations()">
+            </div>
+        </div>
+        
+        <!-- جدول المخالفات -->
+        <div class="section">
+            <h2 class="section-title">قائمة المخالفات</h2>
+            <table class="violations-table" id="violationsTable">
+                <thead>
+                    <tr>
+                        <th>الرقم</th>
+                        <th>تاريخ وساعة المخالفة</th>
+                        <th>مكان المخالفة</th>
+                        <th>نوع السيارة</th>
+                        <th>رقم السيارة</th>
+                        <th>نوع المخالفة</th>
+                        <th>النوع</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- سيتم إضافة البيانات هنا ديناميكيًا -->
+                    <tr class="violation-absent">
+                        <td>1</td>
+                        <td>2025-08-28 14:30</td>
+                        <td>بوابة القاعدة</td>
+                        <td>مدني</td>
+                        <td>12345</td>
+                        <td>تجاوز السرعة</td>
+                        <td>غيابية</td>
+                        <td>
+                            <button class="btn btn-warning">تعديل</button>
+                            <button class="btn btn-danger">حذف</button>
+                        </td>
+                    </tr>
+                    <tr class="violation-present">
+                        <td>2</td>
+                        <td>2025-08-27 10:15</td>
+                        <td>موقف السيارات</td>
+                        <td>عسكري</td>
+                        <td>54321</td>
+                        <td>انتهاك موقف</td>
+                        <td>حضورية</td>
+                        <td>
+                            <button class="btn btn-warning">تعديل</button>
+                            <button class="btn btn-danger">حذف</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- أزرار الحفظ والإرسال -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn">حفظ البيانات</button>
+            <button class="btn btn-success">إرسال التقرير</button>
+        </div>
+    </div>
+
+    <script>
+        // دالة لإضافة مخالفة جديدة
+        function addViolation() {
+            const date = document.getElementById('violationDate').value;
+            const time = document.getElementById('violationTime').value;
+            const location = document.getElementById('violationLocation').value;
+            const carType = document.getElementById('carType').value;
+            const carNumber = document.getElementById('carNumber').value;
+            const violationType = document.getElementById('violationType').value;
+            const violationStatus = document.querySelector('input[name="violationStatus"]:checked').value;
+            const description = document.getElementById('violationDescription').value;
+            const officerName = document.getElementById('officerName').value;
+            
+            if (!date || !time || !location || !carType || !carNumber || !violationType || !officerName) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // هنا يمكن إضافة الكود لإضافة المخالفة إلى الجدول
+            alert('تمت إضافة المخالفة بنجاح');
+            
+            // إعادة تعيين النموذج
+            document.getElementById('violationDate').value = '';
+            document.getElementById('violationTime').value = '';
+            document.getElementById('violationLocation').value = '';
+            document.getElementById('carType').value = '';
+            document.getElementById('carNumber').value = '';
+            document.getElementById('violationType').value = '';
+            document.getElementById('violationDescription').value = '';
+            document.getElementById('officerName').value = '';
+        }
+        
+        // دالة للبحث في المخالفات
+        function searchViolations() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('violationsTable');
+            const tr = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < tr.length; i++) {
+                let found = false;
+                const td = tr[i].getElementsByTagName('td');
+                for (let j = 0; j < td.length; j++) {
+                    if (td[j]) {
+                        const txtValue = td[j].textContent || td[j].innerText;
+                        if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                tr[i].style.display = found ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>

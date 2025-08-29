@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> خلية التحريات والتحقيقات الجنائية</title>
+    <link rel="stylesheet" href="mainstyles.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            background-color: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 200px;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+        }
+        
+        .classification-level, .priority-level, .confirmation-level {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .classification-option, .priority-option, .confirmation-option {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .classification-option:hover, .priority-option:hover, .confirmation-option:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .classification-option.selected, .priority-option.selected, .confirmation-option.selected {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .officer-card {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+        
+        .officer-card h4 {
+            margin-top: 0;
+            color: #495057;
+        }
+        
+        .officer-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .confirmation-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .confirmed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .not-confirmed {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Bar -->
+    <div class="top-bar">
+        <a href="main.html" class="top-link">الصفحة الرئيسية</a>
+        <a href="info.html" class="top-link">المعلومات</a>
+        <a href="loginPage.html" class="top-link">تسجيل الخروج</a>
+    </div>    
+
+    <div class="container">
+        <h1 class="section-title">استمارة تمرير المعلومة - خلية التحريات والتحقيقات الجنائية</h1>
+        
+        <!-- نموذج تمرير المعلومة -->
+        <div class="section">
+            <h2 class="section-title">تفاصيل المعلومة</h2>
+            
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="reportSubject">موضوع البلاغ:</label>
+                        <input type="text" id="reportSubject" placeholder="أدخل موضوع البلاغ">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="reportNumber">رقم البلاغ:</label>
+                        <input type="text" id="reportNumber" placeholder="أدخل رقم البلاغ">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="reportDate">تاريخ ووقت البلاغ:</label>
+                        <input type="datetime-local" id="reportDate">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>درجة التصنيف الأمني:</label>
+                <div class="classification-level">
+                    <div class="classification-option" onclick="selectClassification(this, 'مكتوم')">مكتوم</div>
+                    <div class="classification-option" onclick="selectClassification(this, 'سري')">سري</div>
+                    <div class="classification-option" onclick="selectClassification(this, 'سري للغاية')">سري للغاية</div>
+                </div>
+                <input type="hidden" id="classificationLevel">
+            </div>
+            
+            <div class="form-group">
+                <label>درجة الإسبقيّة:</label>
+                <div class="priority-level">
+                    <div class="priority-option" onclick="selectPriority(this, 'عادي')">عادي</div>
+                    <div class="priority-option" onclick="selectPriority(this, 'عاجل')">عاجل</div>
+                    <div class="priority-option" onclick="selectPriority(this, 'عاجل جداً')">عاجل جداً</div>
+                </div>
+                <input type="hidden" id="priorityLevel">
+            </div>
+            
+            <div class="form-group">
+                <label>مستوى تقييم المعلومة:</label>
+                <div class="confirmation-level">
+                    <div class="confirmation-option" onclick="selectConfirmation(this, 'موكد')">موكد</div>
+                    <div class="confirmation-option" onclick="selectConfirmation(this, 'غير موكد')">غير موكد</div>
+                </div>
+                <input type="hidden" id="confirmationLevel">
+            </div>
+            
+            <div class="form-group">
+                <label for="infoDetails">تفاصيل المعلومة:</label>
+                <textarea id="infoDetails" placeholder="أدخل تفاصيل المعلومة" rows="4"></textarea>
+            </div>
+        </div>
+        
+        <!-- توصيات وكيل القسم -->
+        <div class="section">
+            <h2 class="section-title">توصيات وكيل القسم</h2>
+            <div class="form-group">
+                <label for="recommendations">التوصيات:</label>
+                <textarea id="recommendations" placeholder="أدخل توصيات وكيل القسم" rows="3"></textarea>
+            </div>
+            
+            <div class="officer-card">
+                <h4>معلومات الضابط</h4>
+                <div class="form-group">
+                    <label for="agentNumber">رقم الضابط:</label>
+                    <input type="text" id="agentNumber" placeholder="أدخل رقم الضابط">
+                </div>
+                <div class="form-group">
+                    <label for="agentRank">رتبة الضابط:</label>
+                    <input type="text" id="agentRank" placeholder="أدخل رتبة الضابط">
+                </div>
+                <div class="form-group">
+                    <label for="agentName">اسم الضابط:</label>
+                    <input type="text" id="agentName" placeholder="أدخل اسم الضابط">
+                </div>
+                <div class="form-group">
+                    <label>تأكيد المعلومات:</label>
+                    <div class="confirmation-level">
+                        <div class="confirmation-option" onclick="selectAgentConfirmation(this, 'موكد')">موكد</div>
+                        <div class="confirmation-option" onclick="selectAgentConfirmation(this, 'غير موكد')">غير موكد</div>
+                    </div>
+                    <input type="hidden" id="agentConfirmation">
+                </div>
+            </div>
+        </div>
+        
+        <!-- توجهات الضابط المختص -->
+        <div class="section">
+            <h2 class="section-title">توجهات الضابط المختص</h2>
+            <div class="form-group">
+                <label for="directions">التوجهات:</label>
+                <textarea id="directions" placeholder="أدخل توجهات الضابط المختص" rows="3"></textarea>
+            </div>
+            
+            <div class="officer-card">
+                <h4>معلومات الضابط</h4>
+                <div class="form-group">
+                    <label for="officerNumber">رقم الضابط:</label>
+                    <input type="text" id="officerNumber" placeholder="أدخل رقم الضابط">
+                </div>
+                <div class="form-group">
+                    <label for="officerRank">رتبة الضابط:</label>
+                    <input type="text" id="officerRank" placeholder="أدخل رتبة الضابط">
+                </div>
+                <div class="form-group">
+                    <label for="officerName">اسم الضابط:</label>
+                    <input type="text" id="officerName" placeholder="أدخل اسم الضابط">
+                </div>
+                <div class="form-group">
+                    <label>تأكيد المعلومات:</label>
+                    <div class="confirmation-level">
+                        <div class="confirmation-option" onclick="selectOfficerConfirmation(this, 'موكد')">موكد</div>
+                        <div class="confirmation-option" onclick="selectOfficerConfirmation(this, 'غير موكد')">غير موكد</div>
+                    </div>
+                    <input type="hidden" id="officerConfirmation">
+                </div>
+            </div>
+        </div>
+        
+        <!-- أزرار الحفظ والإرسال -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn" onclick="saveForm()">حفظ البيانات</button>
+            <button class="btn btn-success" onclick="submitForm()">إرسال الاستمارة</button>
+        </div>
+    </div>
+
+    <script>
+        // دوال لتحديد الخيارات
+        function selectClassification(element, value) {
+            // إزالة التحديد من جميع العناصر
+            document.querySelectorAll('.classification-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            // تحديد العنصر المختار
+            element.classList.add('selected');
+            // تعيين القيمة في الحقل المخفي
+            document.getElementById('classificationLevel').value = value;
+        }
+        
+        function selectPriority(element, value) {
+            // إزالة التحديد من جميع العناصر
+            document.querySelectorAll('.priority-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            // تحديد العنصر المختار
+            element.classList.add('selected');
+            // تعيين القيمة في الحقل المخفي
+            document.getElementById('priorityLevel').value = value;
+        }
+        
+        function selectConfirmation(element, value) {
+            // إزالة التحديد من جميع العناصر
+            document.querySelectorAll('.confirmation-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            // تحديد العنصر المختار
+            element.classList.add('selected');
+            // تعيين القيمة في الحقل المخفي
+            document.getElementById('confirmationLevel').value = value;
+        }
+        
+        // دوال لتحديد تأكيد المعلومات للضباط
+        function selectAgentConfirmation(element, value) {
+            // إزالة التحديد من جميع العناصر
+            document.querySelectorAll('.confirmation-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            // تحديد العنصر المختار
+            element.classList.add('selected');
+            // تعيين القيمة في الحقل المخفي
+            document.getElementById('agentConfirmation').value = value;
+        }
+        
+        function selectOfficerConfirmation(element, value) {
+            // إزالة التحديد من جميع العناصر
+            document.querySelectorAll('.confirmation-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            // تحديد العنصر المختار
+            element.classList.add('selected');
+            // تعيين القيمة في الحقل المخفي
+            document.getElementById('officerConfirmation').value = value;
+        }
+        
+        // دوال للحفظ والإرسال
+        function saveForm() {
+            alert('تم حفظ البيانات بنجاح');
+        }
+        
+        function submitForm() {
+            alert('تم إرسال الاستمارة بنجاح');
+        }
+    </script>
+</body>
+</html>

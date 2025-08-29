@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قسم بلاغات الإطفاء قاعدة الجوية</title>
+    <link rel="stylesheet" href="mainstyles.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            background-color: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 200px;
+        }
+        
+        .fire-reports-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .fire-reports-table th, .fire-reports-table td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .fire-reports-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .fire-reports-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            width: 300px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .fire-inactive {
+            background-color: #e0e0e0;
+            border-right: 5px solid #9e9e9e;
+        }
+        
+        .fire-minor {
+            background-color: #fff8e1;
+            border-right: 5px solid #ffc107;
+        }
+        
+        .fire-major {
+            background-color: #ffebee;
+            border-right: 5px solid #f44336;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Bar -->
+    <div class="top-bar">
+        <a href="main.html" class="top-link">الصفحة الرئيسية</a>
+        <a href="info.html" class="top-link">المعلومات</a>
+        <a href="loginPage.html" class="top-link">تسجيل الخروج</a>
+    </div>    
+
+    <div class="container">
+        <h1 class="section-title">قسم بلاغات الإطفاء قاعدة الجوية</h1>
+        
+        <!-- إضافة بلاغ إطفاء جديد -->
+        <div class="section">
+            <h2 class="section-title">إضافة بلاغ إطفاء جديد</h2>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="reportDate">تاريخ البلاغ:</label>
+                        <input type="date" id="reportDate">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="reportTime">وقت البلاغ:</label>
+                        <input type="time" id="reportTime">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="reportLocation">مكان البلاغ:</label>
+                <input type="text" id="reportLocation" placeholder="أدخل مكان البلاغ">
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="fireTrucks">عدد سيارات الإطفاء:</label>
+                        <input type="number" id="fireTrucks" min="0" placeholder="أدخل عدد السيارات">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="firefighters">عدد أفراد الإطفاء:</label>
+                        <input type="number" id="firefighters" min="0" placeholder="أدخل عدد الأفراد">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="fireType">نوع الحريق:</label>
+                <select id="fireType">
+                    <option value="inactive">خامل</option>
+                    <option value="minor">بسيط</option>
+                    <option value="major">حريق</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="reportDescription">وصف البلاغ:</label>
+                <textarea id="reportDescription" placeholder="أدخل وصف البلاغ"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="reporterName">اسم المبلغ:</label>
+                <input type="text" id="reporterName" placeholder="أدخل اسم المبلغ">
+            </div>
+            <button class="btn btn-success" onclick="addFireReport()">إضافة البلاغ</button>
+        </div>
+        
+        <!-- البحث في بلاغات الإطفاء -->
+        <div class="section">
+            <h2 class="section-title">البحث في بلاغات الإطفاء</h2>
+            <div class="search-box">
+                <label>البحث:</label>
+                <input type="text" id="searchInput" placeholder="ابحث بالمكان أو المبلغ..." onkeyup="searchFireReports()">
+            </div>
+        </div>
+        
+        <!-- جدول بلاغات الإطفاء -->
+        <div class="section">
+            <h2 class="section-title">قائمة بلاغات الإطفاء</h2>
+            <table class="fire-reports-table" id="fireReportsTable">
+                <thead>
+                    <tr>
+                        <th>الرقم</th>
+                        <th>تاريخ ووقت البلاغ</th>
+                        <th>المكان</th>
+                        <th>سيارات الإطفاء</th>
+                        <th>أفراد الإطفاء</th>
+                        <th>نوع الحريق</th>
+                        <th>اسم المبلغ</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- سيتم إضافة البيانات هنا ديناميكيًا -->
+                    <tr class="fire-major">
+                        <td>1</td>
+                        <td>2025-08-28 14:30</td>
+                        <td>مبنى الإسكان</td>
+                        <td>3</td>
+                        <td>12</td>
+                        <td>حريق</td>
+                        <td>أحمد محمد</td>
+                        <td>
+                            <button class="btn btn-warning">تعديل</button>
+                            <button class="btn btn-danger">حذف</button>
+                        </td>
+                    </tr>
+                    <tr class="fire-minor">
+                        <td>2</td>
+                        <td>2025-08-27 10:15</td>
+                        <td>موقف السيارات</td>
+                        <td>1</td>
+                        <td>4</td>
+                        <td>بسيط</td>
+                        <td>علي عبدالله</td>
+                        <td>
+                            <button class="btn btn-warning">تعديل</button>
+                            <button class="btn btn-danger">حذف</button>
+                        </td>
+                    </tr>
+                    <tr class="fire-inactive">
+                        <td>3</td>
+                        <td>2025-08-26 09:00</td>
+                       <td>مبنى الإدارة</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>خامل</td>
+                        <td>محمد سعيد</td>
+                        <td>
+                            <button class="btn btn-warning">تعديل</button>
+                            <button class="btn btn-danger">حذف</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- أزرار الحفظ والإرسال -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn">حفظ البيانات</button>
+            <button class="btn btn-success">إرسال التقرير</button>
+        </div>
+    </div>
+
+    <script>
+        // دالة لإضافة بلاغ إطفاء جديد
+        function addFireReport() {
+            const date = document.getElementById('reportDate').value;
+            const time = document.getElementById('reportTime').value;
+            const location = document.getElementById('reportLocation').value;
+            const fireTrucks = document.getElementById('fireTrucks').value;
+            const firefighters = document.getElementById('firefighters').value;
+            const fireType = document.getElementById('fireType').value;
+            const description = document.getElementById('reportDescription').value;
+            const reporterName = document.getElementById('reporterName').value;
+            
+            if (!date || !time || !location || !fireTrucks || !firefighters || !reporterName) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // هنا يمكن إضافة الكود لإضافة البلاغ إلى الجدول
+            alert('تمت إضافة البلاغ بنجاح');
+            
+            // إعادة تعيين النموذج
+            document.getElementById('reportDate').value = '';
+            document.getElementById('reportTime').value = '';
+            document.getElementById('reportLocation').value = '';
+            document.getElementById('fireTrucks').value = '';
+            document.getElementById('firefighters').value = '';
+            document.getElementById('reportDescription').value = '';
+            document.getElementById('reporterName').value = '';
+        }
+        
+        // دالة للبحث في بلاغات الإطفاء
+        function searchFireReports() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('fireReportsTable');
+            const tr = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < tr.length; i++) {
+                let found = false;
+                const td = tr[i].getElementsByTagName('td');
+                for (let j = 0; j < td.length; j++) {
+                    if (td[j]) {
+                        const txtValue = td[j].textContent || td[j].innerText;
+                        if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                tr[i].style.display = found ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>

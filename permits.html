@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلب تقديم تصاريح</title>
+    <link rel="stylesheet" href="mainstyles.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            background-color: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 200px;
+        }
+        
+        .permits-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .permits-table th, .permits-table td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .permits-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .permits-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            width: 300px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .permit-pending {
+            background-color: #fff8e1;
+            border-right: 5px solid #ffc107;
+        }
+        
+        .permit-approved {
+            background-color: #e8f5e9;
+            border-right: 5px solid #4caf50;
+        }
+        
+        .permit-rejected {
+            background-color: #ffebee;
+            border-right: 5px solid #f44336;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Bar -->
+    <div class="top-bar">
+        <a href="main.html" class="top-link">الصفحة الرئيسية</a>
+        <a href="info.html" class="top-link">المعلومات</a>
+        <a href="loginPage.html" class="top-link">تسجيل الخروج</a>
+    </div>    
+
+    <div class="container">
+        <h1 class="section-title">طلب تقديم تصاريح</h1>
+        
+        <!-- إضافة طلب تصريح جديد -->
+        <div class="section">
+            <h2 class="section-title">طلب تصريح جديد</h2>
+            <div class="form-group">
+                <label for="applicantName">اسم مقدم الطلب:</label>
+                <input type="text" id="applicantName" placeholder="أدخل اسم مقدم الطلب">
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="applicantRank">الرتبة:</label>
+                        <input type="text" id="applicantRank" placeholder="أدخل الرتبة">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="applicantID">رقم الهوية:</label>
+                        <input type="text" id="applicantID" placeholder="أدخل رقم الهوية">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="permitType">نوع التصريح:</label>
+                <select id="permitType">
+                    <option value="">اختر نوع التصريح</option>
+                    <option value="entry">تصريح دخول</option>
+                    <option value="exit">تصريح خروج</option>
+                    <option value="vehicle">تصريح مركبة</option>
+                    <option value="weapons">تصريح أسلحة</option>
+                    <option value="temporary">تصريح مؤقت</option>
+                    <option value="permanent">تصريح دائم</option>
+                </select>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="permitStartDate">تاريخ البداية:</label>
+                        <input type="date" id="permitStartDate">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="permitEndDate">تاريخ النهاية:</label>
+                        <input type="date" id="permitEndDate">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="permitPurpose">الغرض من التصريح:</label>
+                <textarea id="permitPurpose" placeholder="أدخل الغرض من التصريح"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="permitLocation">الموقع:</label>
+                <input type="text" id="permitLocation" placeholder="أدخل الموقع">
+            </div>
+            <button class="btn btn-success" onclick="addPermit()">تقديم الطلب</button>
+        </div>
+        
+        <!-- البحث في التصاريح -->
+        <div class="section">
+            <h2 class="section-title">البحث في التصاريح</h2>
+            <div class="search-box">
+                <label>البحث:</label>
+                <input type="text" id="searchInput" placeholder="ابحث بالاسم أو رقم الهوية..." onkeyup="searchPermits()">
+            </div>
+        </div>
+        
+        <!-- جدول التصاريح -->
+        <div class="section">
+            <h2 class="section-title">قائمة التصاريح</h2>
+            <table class="permits-table" id="permitsTable">
+                <thead>
+                    <tr>
+                        <th>الرقم</th>
+                        <th>اسم مقدم الطلب</th>
+                        <th>الرتبة</th>
+                        <th>رقم الهوية</th>
+                        <th>نوع التصريح</th>
+                        <th>تاريخ البداية</th>
+                        <th>تاريخ النهاية</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- سيتم إضافة البيانات هنا ديناميكيًا -->
+                    <tr class="permit-pending">
+                        <td>1</td>
+                        <td>أحمد محمد</td>
+                        <td>رقيب</td>
+                        <td>123456789</td>
+                        <td>تصريح دخول</td>
+                        <td>2025-09-01</td>
+                        <td>2025-09-07</td>
+                        <td>قيد الانتظار</td>
+                        <td>
+                            <button class="btn btn-warning">تعديل</button>
+                            <button class="btn btn-danger">حذف</button>
+                        </td>
+                    </tr>
+                    <tr class="permit-approved">
+                        <td>2</td>
+                        <td>علي عبدالله</td>
+                        <td>عريف</td>
+                        <td>987654321</td>
+                        <td>تصريح مركبة</td>
+                        <td>2025-08-25</td>
+                        <td>2025-08-30</td>
+                        <td>موافق</td>
+                        <td>
+                            <button class="btn btn-warning">تعديل</button>
+                            <button class="btn btn-danger">حذف</button>
+                        </td>
+                    </tr>
+                    <tr class="permit-rejected">
+                        <td>3</td>
+                        <td>محمد سعيد</td>
+                        <td>جندي</td>
+                        <td>456789123</td>
+                        <td>تصريح مؤقت</td>
+                        <td>2025-08-20</td>
+                        <td>2025-08-25</td>
+                        <td>مرفوض</td>
+                        <td>
+                            <button class="btn btn-warning">تعديل</button>
+                            <button class="btn btn-danger">حذف</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- أزرار الحفظ والإرسال -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn">حفظ البيانات</button>
+            <button class="btn btn-success">إرسال التقرير</button>
+        </div>
+    </div>
+
+    <script>
+        // دالة لإضافة طلب تصريح جديد
+        function addPermit() {
+            const name = document.getElementById('applicantName').value;
+            const rank = document.getElementById('applicantRank').value;
+            const id = document.getElementById('applicantID').value;
+            const type = document.getElementById('permitType').value;
+            const startDate = document.getElementById('permitStartDate').value;
+            const endDate = document.getElementById('permitEndDate').value;
+            const purpose = document.getElementById('permitPurpose').value;
+            const location = document.getElementById('permitLocation').value;
+            
+            if (!name || !rank || !id || !type || !startDate || !endDate || !purpose || !location) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // هنا يمكن إضافة الكود لإضافة الطلب إلى الجدول
+            alert('تم تقديم الطلب بنجاح');
+            
+            // إعادة تعيين النموذج
+            document.getElementById('applicantName').value = '';
+            document.getElementById('applicantRank').value = '';
+            document.getElementById('applicantID').value = '';
+            document.getElementById('permitType').value = '';
+            document.getElementById('permitStartDate').value = '';
+            document.getElementById('permitEndDate').value = '';
+            document.getElementById('permitPurpose').value = '';
+            document.getElementById('permitLocation').value = '';
+        }
+        
+        // دالة للبحث في التصاريح
+        function searchPermits() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('permitsTable');
+            const tr = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < tr.length; i++) {
+                let found = false;
+                const td = tr[i].getElementsByTagName('td');
+                for (let j = 0; j < td.length; j++) {
+                    if (td[j]) {
+                        const txtValue = td[j].textContent || td[j].innerText;
+                        if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                tr[i].style.display = found ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>

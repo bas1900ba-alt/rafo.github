@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معلومات المناوبة</title>
+    <link rel="stylesheet" href="mainstyles.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            background-color: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #34495e;
+            display: inline-block;
+            width: 200px;
+        }
+        
+        .info-value {
+            display: inline-block;
+        }
+        
+        .personnel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .personnel-item {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .personnel-item h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .equipment-item {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .personnel-details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .personnel-details-table th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .personnel-details-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .personnel-details-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Bar -->
+    <div class="top-bar">
+        <a href="main.html" class="top-link">الصفحة الرئيسية</a>
+        <a href="info.html" class="top-link">المعلومات</a>
+        <a href="loginPage.html" class="top-link">تسجيل الخروج</a>
+    </div>    
+
+    <div class="container">
+        <h1 class="section-title">معلومات المناوبة المحفوظة</h1>
+        
+        <!-- وقت الاستلام -->
+        <div class="section">
+            <h2 class="section-title">وقت الاستلام المناوبة</h2>
+            <div class="info-item">
+                <span class="info-label">من:</span>
+                <span class="info-value" id="shiftStart"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">إلى:</span>
+                <span class="info-value" id="shiftEnd"></span>
+            </div>
+        </div>
+        
+        <!-- القوة البشرية -->
+        <div class="section">
+            <h2 class="section-title">القوة البشرية</h2>
+            <div class="personnel-grid">
+                <div class="personnel-item">
+                    <h4>وكيل 1</h4>
+                    <div id="agent1">0</div>
+                </div>
+                <div class="personnel-item">
+                    <h4>وكيل 2</h4>
+                    <div id="agent2">0</div>
+                </div>
+                <div class="personnel-item">
+                    <h4>رقيب 1</h4>
+                    <div id="sergeant1">0</div>
+                </div>
+                <div class="personnel-item">
+                    <h4>رقيب</h4>
+                    <div id="sergeant">0</div>
+                </div>
+                <div class="personnel-item">
+                    <h4>عريف</h4>
+                    <div id="corporal">0</div>
+                </div>
+                <div class="personnel-item">
+                    <h4>نايب عريف</h4>
+                    <div id="deputyCorporal">0</div>
+                </div>
+                <div class="personnel-item">
+                    <h4>جندي</h4>
+                    <div id="soldier">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- العهد المناوبة -->
+        <div class="section">
+            <h2 class="section-title">العهد المناوبة</h2>
+            <div class="info-item">
+                <span class="info-label">التفاصيل:</span>
+                <span class="info-value" id="shiftHandover"></span>
+            </div>
+        </div>
+        
+        <!-- الأسلحة و الذخيرة -->
+        <div class="section">
+            <h2 class="section-title">الاسلحة و الذخيرة</h2>
+            <div class="equipment-grid">
+                <div class="equipment-item">
+                    <div id="handcuffsInfo">قيود اليدين: غير متوفر</div>
+                    <div id="handcuffsCountInfo">العدد: 0</div>
+                </div>
+                <div class="equipment-item">
+                    <div id="bulletproofVestInfo">بدلة واقي رصاص: غير متوفر</div>
+                    <div id="bulletproofVestCountInfo">العدد: 0</div>
+                </div>
+                <div class="equipment-item">
+                    <div id="signStickInfo">عصا التأشير: غير متوفر</div>
+                    <div id="signStickCountInfo">العدد: 0</div>
+                </div>
+                <div class="equipment-item">
+                    <div id="rifle556Info">ستاير ٥.٥٦ملم: غير متوفر</div>
+                    <div id="rifle556CountInfo">العدد: 0</div>
+                </div>
+                <div class="equipment-item">
+                    <div id="pistol9mmInfo">مسدس ٩ملم: غير متوفر</div>
+                    <div id="pistol9mmCountInfo">العدد: 0</div>
+                </div>
+                <div class="equipment-item">
+                    <div id="machineGun762Info">رشاش ٧.٦٢ ملم: غير متوفر</div>
+                    <div id="machineGun762CountInfo">العدد: 0</div>
+                </div>
+                <div class="equipment-item">
+                    <div id="m16Info">ام ١٦: غير متوفر</div>
+                    <div id="m16CountInfo">العدد: 0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- تفاصيل الإفراد -->
+        <div class="section">
+            <h2 class="section-title">تفاصيل الإفراد</h2>
+            <div class="form-group">
+                <table class="personnel-details-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الإفراد</th>
+                            <th>الرتبة</th>
+                            <th>الاسم</th>
+                            <th>وقت المناوبة من</th>
+                            <th>وقت المناوبة إلى</th>
+                        </tr>
+                    </thead>
+                    <tbody id="personnelDetailsBody">
+                        <!-- سيتم ملء البيانات هنا ديناميكيًا -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- الملاحظات -->
+        <div class="section">
+            <h2 class="section-title">الملاحظات</h2>
+            <div class="info-item">
+                <span class="info-label">التفاصيل:</span>
+                <span class="info-value" id="notes"></span>
+            </div>
+        </div>
+        
+        <!-- زر العودة إلى صفحة الاستلام -->
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="receive.html" class="btn">العودة إلى صفحة الاستلام</a>
+        </div>
+    </div>
+    
+    <script>
+        // دالة لعرض البيانات المحفوظة
+        function displayData() {
+            // الحصول على البيانات من localStorage
+            const data = JSON.parse(localStorage.getItem('shiftData'));
+            
+            if (data) {
+                // عرض وقت الاستلام المناوبة
+                document.getElementById('shiftStart').textContent = data.shiftStart;
+                document.getElementById('shiftEnd').textContent = data.shiftEnd;
+                
+                // عرض القوة البشرية
+                document.getElementById('agent1').textContent = data.personnel.agent1;
+                document.getElementById('agent2').textContent = data.personnel.agent2;
+                document.getElementById('sergeant1').textContent = data.personnel.sergeant1;
+                document.getElementById('sergeant').textContent = data.personnel.sergeant;
+                document.getElementById('corporal').textContent = data.personnel.corporal;
+                document.getElementById('deputyCorporal').textContent = data.personnel.deputyCorporal;
+                document.getElementById('soldier').textContent = data.personnel.soldier;
+                
+                // عرض العهد المناوبة
+                document.getElementById('shiftHandover').textContent = data.shiftHandover;
+                
+                // عرض الأسلحة و الذخيرة
+                document.getElementById('handcuffsInfo').textContent = data.equipment.handcuffs ? 'قيود اليدين: متوفر' : 'قيود اليدين: غير متوفر';
+                document.getElementById('handcuffsCountInfo').textContent = 'العدد: ' + data.equipment.handcuffsCount;
+                document.getElementById('bulletproofVestInfo').textContent = data.equipment.bulletproofVest ? 'بدلة واقي رصاص: متوفر' : 'بدلة واقي رصاص: غير متوفر';
+                document.getElementById('bulletproofVestCountInfo').textContent = 'العدد: ' + data.equipment.bulletproofVestCount;
+                document.getElementById('signStickInfo').textContent = data.equipment.signStick ? 'عصا التأشير: متوفر' : 'عصا التأشير: غير متوفر';
+                document.getElementById('signStickCountInfo').textContent = 'العدد: ' + data.equipment.signStickCount;
+                document.getElementById('rifle556Info').textContent = data.equipment.rifle556 ? 'ستاير ٥.٥٦ملم: متوفر' : 'ستاير ٥.٥٦ملم: غير متوفر';
+                document.getElementById('rifle556CountInfo').textContent = 'العدد: ' + data.equipment.rifle556Count;
+                document.getElementById('pistol9mmInfo').textContent = data.equipment.pistol9mm ? 'مسدس ٩ملم: متوفر' : 'مسدس ٩ملم: غير متوفر';
+                document.getElementById('pistol9mmCountInfo').textContent = 'العدد: ' + data.equipment.pistol9mmCount;
+                document.getElementById('machineGun762Info').textContent = data.equipment.machineGun762 ? 'رشاش ٧.٦٢ ملم: متوفر' : 'رشاش ٧.٦٢ ملم: غير متوفر';
+                document.getElementById('machineGun762CountInfo').textContent = 'العدد: ' + data.equipment.machineGun762Count;
+                document.getElementById('m16Info').textContent = data.equipment.m16 ? 'ام ١٦: متوفر' : 'ام ١٦: غير متوفر';
+                document.getElementById('m16CountInfo').textContent = 'العدد: ' + data.equipment.m16Count;
+                
+                // عرض تفاصيل الإفراد
+                const personnelDetailsBody = document.getElementById('personnelDetailsBody');
+                personnelDetailsBody.innerHTML = '';
+                data.personnelDetails.forEach(detail => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${detail.number}</td>
+                        <td>${detail.rank}</td>
+                        <td>${detail.name}</td>
+                        <td>${detail.shiftFrom}</td>
+                        <td>${detail.shiftTo}</td>
+                    `;
+                    personnelDetailsBody.appendChild(row);
+                });
+                
+                // عرض الملاحظات
+                document.getElementById('notes').textContent = data.notes;
+            }
+        }
+        
+        // عرض البيانات عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', displayData);
+    </script>
+</body>
+</html>

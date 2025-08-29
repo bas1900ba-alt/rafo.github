@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Page</title>
+    <link rel="stylesheet" href="mainstyles.css">
+</head>
+<body>
+    
+    <!-- Header Bar -->
+    <div class="top-bar">
+      
+        <a href="info.html" class="top-link">المعلومات</a>
+        <a href="loginPage.html" class="top-link">تسجيل الخروج</a>
+    </div>    
+
+    <div class="page-container">
+        <div id="menuBox" class="menu-box">
+            <h2>الصفحة الرئيسية</h2>
+            <a href="receive.html" class="menu-button">استلام المناوبة شرطة الامن </a>
+            <a href="leaves.html" class="menu-button">البلاغات   </a>
+            <a href="violations.html" class="menu-button">استمارة المخالفات القاعدة غلا الجوية </a>
+            <a href="permits.html" class="menu-button">طلب تقديم تصاريح</a>
+            <a href="reports.html" class="menu-button">قسم بلاغات الاطفاء قاعدة غلا الجوية </a>
+            <a href="cyber.html" class="menu-button">قسم الابتزاز الالكتروني</a>
+            <a href="info_transfer.html" class="menu-button">خلية التحريات والتحقيقات الجنائية</a>
+        </div>
+
+        <!-- قسم إدارة البيانات -->
+        <div class="data-management-section">
+
+            <!-- نموذج إضافة البيانات -->
+            <div id="addForm" class="data-form" style="display: none;">
+                <h3>إضافة بيانات جديدة</h3>
+                <form id="dataForm">
+                    <div class="form-group">
+                        <label for="dataKey">المفتاح:</label>
+                        <input type="text" id="dataKey" name="key" required placeholder="أدخل مفتاح البيانات">
+                    </div>
+                    <div class="form-group">
+                        <label for="dataTitle">العنوان:</label>
+                        <input type="text" id="dataTitle" name="title" placeholder="عنوان البيانات">
+                    </div>
+                    <div class="form-group">
+                        <label for="dataContent">المحتوى:</label>
+                        <textarea id="dataContent" name="content" rows="4" placeholder="أدخل محتوى البيانات"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="dataType">نوع البيانات:</label>
+                        <select id="dataType" name="type">
+                            <option value="general">عام</option>
+                            <option value="report">تقرير</option>
+                            <option value="permit">تصريح</option>
+                            <option value="violation">مخالفة</option>
+                            <option value="investigation">تحقيق</option>
+                        </select>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" class="submit-btn">حفظ البيانات</button>
+                        <button type="button" class="cancel-btn" onclick="hideAddForm()">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- قائمة البيانات المحفوظة -->
+            <div class="data-list-section">
+             
+                <div id="dataList" class="data-list">
+                    <!-- البيانات ستظهر هنا -->
+                </div>
+            </div>
+        </div>
+
+        <div class="quote-box">
+            <img src="images/2.jpg" alt="القائد" class="commander-img">
+            <p class="quote-text">
+                أيها الأبطال الأشاوس... أنتم تمثلون أحد أهم ركائز هذا السلاح<br>
+                ولن ندخر أي جهد في سبيل تطوير وتسمية الكادر البشري بما يتماشى مع 
+                احتياجات السلاح الحالية
+                ويتواكب مع المتطلبات المستقبلية - بمشيئة الله تعالى -
+                ووفقاً للموارد المالية المتاحة لذلك.
+</div>
+
+<div class="quote-box">
+    <img src="images/2.jpg" alt="القائد" class="commander-img">
+    <p class="quote-text">
+        أيها الأبطال الأشاوس... أنتم تمثلون أحد أهم ركائز هذا السلاح<br>
+        ولن ندخر أي جهد في سبيل تطوير وتسمية الكادر البشري بما يتماشى مع 
+        احتياجات السلاح الحالية
+        ويتواكب مع المتطلبات المستقبلية - بمشيئة الله تعالى -
+        ووفقاً للموارد المالية المتاحة لذلك.
+</div>
+    <!-- <script>
+        function toggleMenuBox() {
+            const menu = document.getElementById("menuBox");
+            menu.style.display = (menu.style.display === "none") ? "block" : "none";
+        }
+</script>
+        <script src="dataManager.js"></script>
+        </script> -->
+        
+        
+</body>
+</html>
+

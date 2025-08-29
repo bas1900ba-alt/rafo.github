@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإجازات والدورات</title>
+    <link rel="stylesheet" href="mainstyles.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            background-color: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 200px;
+        }
+        
+        .leaves-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .leaves-table th, .leaves-table td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .leaves-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .leaves-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background-color: #229954;
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            width: 300px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Bar -->
+    <div class="top-bar">
+        <a href="main.html" class="top-link">الصفحة الرئيسية</a>
+        <a href="info.html" class="top-link">المعلومات</a>
+        <a href="loginPage.html" class="top-link">تسجيل الخروج</a>
+    </div>    
+
+    <div class="container">
+        <h1 class="section-title">الإجازات والدورات</h1>
+        
+        <!-- إضافة إجازة جديدة -->
+        <div class="section">
+            <h2 class="section-title">إضافة إجازة جديدة</h2>
+            <div class="form-group">
+                <label for="leaveName">الاسم و الرتبة:</label>
+                <input type="text" id="leaveName" placeholder="أدخل الاسم والرتبة">
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="leaveDuration">مدة الإجازة:</label>
+                        <input type="text" id="leaveDuration" placeholder="مثال: 5 أيام">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="leaveType">نوع الإجازة:</label>
+                        <select id="leaveType">
+                            <option value="">اختر نوع الإجازة</option>
+                            <option value="annual">إجازة سنوية</option>
+                            <option value="sick">إجازة مرضية</option>
+                            <option value="emergency">إجازة طارئة</option>
+                            <option value="training">دورة تدريبية</option>
+                            <option value="maternity">إجازة وضع</option>
+                            <option value="paternity">إجازة أبوة</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="leaveStartDate">تاريخ بداية الإجازة:</label>
+                        <input type="date" id="leaveStartDate">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="leaveEndDate">تاريخ نهاية الإجازة:</label>
+                        <input type="date" id="leaveEndDate">
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-success" onclick="addLeave()">إضافة الإجازة</button>
+        </div>
+        
+        <!-- البحث في الإجازات -->
+        <div class="section">
+            <h2 class="section-title">البحث في الإجازات</h2>
+            <div class="search-box">
+                <label>البحث:</label>
+                <input type="text" id="searchInput" placeholder="ابحث بالاسم أو الرتبة..." onkeyup="searchLeaves()">
+            </div>
+        </div>
+        
+        <!-- جدول الإجازات -->
+        <div class="section">
+            <h2 class="section-title">قائمة الإجازات والدورات</h2>
+            <table class="leaves-table" id="leavesTable">
+                <thead>
+                    <tr>
+                        <th>الرقم</th>
+                        <th>الاسم و الرتبة</th>
+                        <th>مدة الإجازة</th>
+                        <th>نوع الإجازة</th>
+                        <th>تاريخ البداية</th>
+                        <th>تاريخ النهاية</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- سيتم إضافة البيانات هنا ديناميكيًا -->
+                    <tr>
+                        <td>1</td>
+                        <td>أحمد محمد - رقيب</td>
+                        <td>7 أيام</td>
+                        <td>إجازة سنوية</td>
+                        <td>2025-09-01</td>
+                        <td>2025-09-07</td>
+                        <td>
+                            <button class="btn btn-warning">تعديل</button>
+                            <button class="btn btn-danger">حذف</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>علي عبدالله - عريف</td>
+                        <td>3 أيام</td>
+                        <td>إجازة مرضية</td>
+                        <td>2025-08-25</td>
+                        <td>2025-08-27</td>
+                        <td>
+                            <button class="btn btn-warning">تعديل</button>
+                            <button class="btn btn-danger">حذف</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- أزرار الحفظ والإرسال -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn">حفظ البيانات</button>
+            <button class="btn btn-success">إرسال التقرير</button>
+        </div>
+    </div>
+
+    <script>
+        // دالة لإضافة إجازة جديدة
+        function addLeave() {
+            const name = document.getElementById('leaveName').value;
+            const duration = document.getElementById('leaveDuration').value;
+            const type = document.getElementById('leaveType').value;
+            const startDate = document.getElementById('leaveStartDate').value;
+            const endDate = document.getElementById('leaveEndDate').value;
+            
+            if (!name || !duration || !type || !startDate || !endDate) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            // هنا يمكن إضافة الكود لإضافة الإجازة إلى الجدول
+            alert('تمت إضافة الإجازة بنجاح');
+            
+            // إعادة تعيين النموذج
+            document.getElementById('leaveName').value = '';
+            document.getElementById('leaveDuration').value = '';
+            document.getElementById('leaveType').value = '';
+            document.getElementById('leaveStartDate').value = '';
+            document.getElementById('leaveEndDate').value = '';
+        }
+        
+        // دالة للبحث في الإجازات
+        function searchLeaves() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('leavesTable');
+            const tr = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < tr.length; i++) {
+                const td = tr[i].getElementsByTagName('td')[1]; // العمود الثاني يحتوي على الاسم والرتبة
+                if (td) {
+                    const txtValue = td.textContent || td.innerText;
+                    if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                        tr[i].style.display = '';
+                    } else {
+                        tr[i].style.display = 'none';
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
